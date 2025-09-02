@@ -1,0 +1,33 @@
+from datetime import datetime
+
+Factura como diccionario, pero los items son tuplas
+factura = {
+    "numero": "0001",
+    "cliente": "Juan Pérez",
+    "fecha": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+    "items": [
+        ("Manzanas", 3, 0.75),
+        ("Leche", 2, 1.50),
+        ("Pan", 1, 1.20)
+    ]
+}
+
+
+total = sum(cant * precio for _, cant, precio in factura["items"])
+
+
+print("="*40)
+print(f"Factura N°: {factura['numero']}")
+print(f"Cliente: {factura['cliente']}")
+print(f"Fecha: {factura['fecha']}")
+print("="*40)
+print("{:<20} {:<8} {:<10} {:<10}".format("Descripción", "Cant.", "Precio", "Subtotal"))
+print("-"*40)
+
+for desc, cant, precio in factura["items"]:
+    subtotal = cant * precio
+    print("{:<20} {:<8} {:<10.2f} {:<10.2f}".format(desc, cant, precio, subtotal))
+
+print("-"*40)
+print(f"TOTAL: {total:.2f}")
+print("="*40)

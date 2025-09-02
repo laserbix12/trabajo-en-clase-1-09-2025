@@ -1,0 +1,49 @@
+from datetime import datetime
+
+
+class Item:
+    def __init__(self, descripcion, cantidad, precio_unitario):
+        self.descripcion = descripcion
+        self.cantidad = cantidad
+        self.precio_unitario = precio_unitario
+    
+    def subtotal(self):
+        return self.cantidad * self.precio_unitario
+
+
+class Factura:
+    def __init__(self, cliente, numero):
+        self.cliente = cliente
+        self.numero = numero
+        self.fecha = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        self.items = []
+    
+    def agregar_item(self, descripcion, cantidad, precio_unitario):
+        self.items.append(Item(descripcion, cantidad, precio_unitario))
+    
+    def total(self):
+        return sum(item.subtotal() for item in self.items)
+    
+    def mostrar_factura(self):
+        print("="*40)
+        print(f"Factura N°: {self.numero}")
+        print(f"Cliente: {self.cliente}")
+        print(f"Fecha: {self.fecha}")
+        print("="*40)
+        print("{:<20} {:<8} {:<10} {:<10}".format("Descripción", "Cant.", "Precio", "Subtotal"))
+        print("-"*40)
+        for item in self.items:
+            print("{:<20} {:<8} {:<10.2f} {:<10.2f}".format(
+                item.descripcion, item.cantidad, item.precio_unitario, item.subtotal()))
+        print("-"*40)
+        print(f"TOTAL: {self.total():.2f}")
+        print("="*40)
+
+
+
+factura = Factura("Juan Pérez", "0001")
+factura.agregar_item("Manzanas", 3, 0.75)
+factura.agregar_item("Leche", 2, 1.50)
+factura.agregar_item("Pan", 1, 1.20)
+
+factura.mostrar_factura()
